@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment — MedCare{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-inner">
+        <div><h1>Book Appointment</h1><p>Select your preferred date and time slot</p></div>
+    </div>
+</div>
+
+<div class="container container-narrow">
+    <div class="booking-card">
+        <div class="booking-doctor-info">
+            <div class="doctor-avatar-lg">{{ doctor['name'][3] }}</div>
+            <div>
+                <h3>{{ doctor['name'] }}</h3>
+                <span class="badge">{{ doctor['specialization'] }}</span>
+                <p>{{ doctor['experience'] }} years experience</p>
+                <p>Available: {{ doctor['availability'] }}</p>
+            </div>
+        </div>
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="date">Select Date</label>
+                <input type="date" id="date" name="date" required>
+                <script>document.getElementById('date').min = new Date().toISOString().split('T')[0];</script>
+            </div>
+            <div class="form-group">
+                <label for="time">Select Time Slot</label>
+                <select id="time" name="time" required>
+                    <option value="">-- Choose a time slot --</option>
+                    {% for slot in time_slots %}
+                    <option value="{{ slot }}">{{ slot }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-row">
+                <button type="submit" class="btn btn-primary btn-full">Confirm Booking</button>
+                <a href="{{ url_for('doctors') }}" class="btn btn-outline btn-full">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

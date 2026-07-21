@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Edit Doctor — Admin{% endblock %}
+{% block content %}
+
+<div class="page-header page-header-admin">
+    <div class="page-header-inner">
+        <div><h1>Edit Doctor</h1><p>Update details for {{ doctor['name'] }}</p></div>
+    </div>
+</div>
+
+<div class="container container-narrow">
+    <div class="auth-card">
+        <form method="POST" class="auth-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" name="name" value="{{ doctor['name'] }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Specialization</label>
+                    <input type="text" name="specialization" value="{{ doctor['specialization'] }}" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Experience (years)</label>
+                    <input type="number" name="experience" value="{{ doctor['experience'] }}" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" name="contact" value="{{ doctor['contact'] }}" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Availability</label>
+                <input type="text" name="availability" value="{{ doctor['availability'] }}" required>
+            </div>
+            <div class="form-row">
+                <button type="submit" class="btn btn-primary btn-full">Save Changes</button>
+                <a href="{{ url_for('admin_doctors') }}" class="btn btn-outline btn-full">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

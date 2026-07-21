@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}MedCare — Your Health, Our Priority{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">Trusted Healthcare Platform</span>
+        <h1 class="hero-title">Your Health Is<br><em>Our Priority</em></h1>
+        <p class="hero-subtitle">Book appointments with top specialists in minutes. Expert care, zero waiting rooms.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+            <a href="{{ url_for('doctors') }}" class="btn btn-outline">View Doctors</a>
+        </div>
+        
+    </div>
+    <div class="hero-visual">
+        <div class="hero-card">
+            <div class="hcard-icon">&#128681;</div>
+            <div><h3>Online Consultation</h3><p>Book from anywhere, anytime</p></div>
+        </div>
+        <div class="hero-card hero-card-accent">
+            <div class="hcard-icon">&#128197;</div>
+            <div><h3>Easy Scheduling</h3><p>Pick your slot in 30 seconds</p></div>
+        </div>
+        <div class="hero-card">
+            <div class="hcard-icon">&#127973;</div>
+            <div><h3>Top Specialists</h3><p>Verified and experienced doctors</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h2>What We Offer</h2>
+        <p>Comprehensive healthcare services at your fingertips</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card"><div class="service-icon">&#10084;&#65039;</div><h3>Cardiology</h3><p>Heart health and cardiovascular care</p></div>
+        <div class="service-card"><div class="service-icon">&#129504;</div><h3>Neurology</h3><p>Brain, spine and nervous system</p></div>
+        <div class="service-card"><div class="service-icon">&#128118;</div><h3>Pediatrics</h3><p>Expert child healthcare</p></div>
+        <div class="service-card"><div class="service-icon">&#129460;</div><h3>Orthopedics</h3><p>Bones, joints and muscles</p></div>
+        <div class="service-card"><div class="service-icon">&#127807;</div><h3>Dermatology</h3><p>Skin, hair and nail care</p></div>
+        <div class="service-card"><div class="service-icon">&#128138;</div><h3>General Medicine</h3><p>Primary care and diagnostics</p></div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="section-header">
+        <h2>Meet Our Specialists</h2>
+        <p>Highly qualified doctors ready to help you</p>
+    </div>
+    <div class="doctors-preview-grid">
+        {% for doctor in doctors %}
+        <div class="doctor-card">
+            <div class="doctor-avatar">{{ doctor['name'][3] }}</div>
+            <h3>{{ doctor['name'] }}</h3>
+            <span class="badge">{{ doctor['specialization'] }}</span>
+            <p>{{ doctor['experience'] }} years experience</p>
+            {% if session.get('role') == 'patient' %}
+                <a href="{{ url_for('book_appointment', doctor_id=doctor['id']) }}" class="btn btn-sm">Book Now</a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-sm">Book Now</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    <div class="section-footer">
+        <a href="{{ url_for('doctors') }}" class="btn btn-outline">View All Doctors &#8594;</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Book your appointment in 3 simple steps</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step"><div class="step-num">01</div><h3>Create Account</h3><p>Register as a patient with your basic details in seconds.</p></div>
+        <div class="step-arrow">&#8594;</div>
+        <div class="step"><div class="step-num">02</div><h3>Choose Doctor</h3><p>Browse specialists by department and check availability.</p></div>
+        <div class="step-arrow">&#8594;</div>
+        <div class="step"><div class="step-num">03</div><h3>Book and Confirm</h3><p>Select your preferred date and time slot and you're done!</p></div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — MedCare{% endblock %}
+{% block content %}
+
+<div class="page-header page-header-admin">
+    <div class="page-header-inner">
+        <div><h1>Admin Dashboard</h1><p>Manage doctors, patients, and appointments</p></div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="stats-grid">
+        <div class="stat-card stat-blue">
+            <div class="stat-icon">&#128104;&#8205;&#9877;&#65039;</div>
+            <div class="stat-info"><h3>{{ stats.doctors }}</h3><p>Total Doctors</p></div>
+        </div>
+        <div class="stat-card stat-green">
+            <div class="stat-icon">&#129730;</div>
+            <div class="stat-info"><h3>{{ stats.patients }}</h3><p>Total Patients</p></div>
+        </div>
+        <div class="stat-card stat-teal">
+            <div class="stat-icon">&#128197;</div>
+            <div class="stat-info"><h3>{{ stats.appointments }}</h3><p>Total Appointments</p></div>
+        </div>
+        <div class="stat-card stat-orange">
+            <div class="stat-icon">&#9989;</div>
+            <div class="stat-info"><h3>{{ stats.booked }}</h3><p>Active Bookings</p></div>
+        </div>
+    </div>
+
+    <div class="section-title"><h2>Quick Actions</h2></div>
+    <div class="quick-actions">
+        <a href="{{ url_for('admin_doctors') }}" class="action-card">
+            <span>&#128104;&#8205;&#9877;&#65039;</span>
+            <h3>Manage Doctors</h3><p>Add, edit, or remove doctor records</p>
+        </a>
+        <a href="{{ url_for('admin_patients') }}" class="action-card">
+            <span>&#129730;</span>
+            <h3>View Patients</h3><p>See all registered patients</p>
+        </a>
+        <a href="{{ url_for('admin_appointments') }}" class="action-card">
+            <span>&#128203;</span>
+            <h3>All Appointments</h3><p>View and update appointment statuses</p>
+        </a>
+        <a href="{{ url_for('add_doctor') }}" class="action-card action-card-accent">
+            <span>&#10133;</span>
+            <h3>Add New Doctor</h3><p>Register a new specialist</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

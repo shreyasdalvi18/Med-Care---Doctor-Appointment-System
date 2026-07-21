@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}My Appointments — MedCare{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-inner">
+        <div>
+            <h1>Welcome, {{ session['patient_name'] }}</h1>
+            <p>Manage your health appointments here</p>
+        </div>
+        <a href="{{ url_for('doctors') }}" class="btn btn-primary" style="background:white;color:var(--primary);">+ Book New Appointment</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="section-title"><h2>Your Appointments</h2></div>
+    {% if appointments %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Appointment ID</th><th>Doctor</th><th>Specialization</th>
+                    <th>Date</th><th>Time</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td><code>{{ appt['id'] }}</code></td>
+                    <td>{{ appt['doctor_name'] }}</td>
+                    <td><span class="badge">{{ appt['specialization'] }}</span></td>
+                    <td>{{ appt['date'] }}</td>
+                    <td>{{ appt['time'] }}</td>
+                    <td><span class="status status-{{ appt['status'].lower() }}">{{ appt['status'] }}</span></td>
+                    <td>
+                        {% if appt['status'] == 'Booked' %}
+                            <a href="{{ url_for('cancel_appointment', appt_id=appt['id']) }}"
+                               class="btn btn-danger btn-xs"
+                               onclick="return confirm('Cancel this appointment?')">Cancel</a>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">&#128197;</div>
+        <h3>No Appointments Yet</h3>
+        <p>You haven't booked any appointments. Find a doctor to get started!</p>
+        <a href="{{ url_for('doctors') }}" class="btn btn-primary">Browse Doctors</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

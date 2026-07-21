@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Add Doctor — Admin{% endblock %}
+{% block content %}
+
+<div class="page-header page-header-admin">
+    <div class="page-header-inner">
+        <div><h1>Add New Doctor</h1><p>Fill in the details to register a new specialist</p></div>
+    </div>
+</div>
+
+<div class="container container-narrow">
+    <div class="auth-card">
+        <form method="POST" action="{{ url_for('add_doctor') }}" class="auth-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" name="name" placeholder="Dr. Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Specialization</label>
+                    <input type="text" name="specialization" placeholder="e.g. Cardiology" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Experience (years)</label>
+                    <input type="number" name="experience" placeholder="Years of experience" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" name="contact" placeholder="10-digit number" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Availability</label>
+                <input type="text" name="availability" placeholder="e.g. Mon-Fri 9AM-5PM" required>
+            </div>
+            <div class="form-row">
+                <button type="submit" class="btn btn-primary btn-full">Add Doctor</button>
+                <a href="{{ url_for('admin_doctors') }}" class="btn btn-outline btn-full">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

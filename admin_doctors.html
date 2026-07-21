@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Manage Doctors — Admin{% endblock %}
+{% block content %}
+
+<div class="page-header page-header-admin">
+    <div class="page-header-inner">
+        <div><h1>Manage Doctors</h1><p>Add, edit or remove doctor records</p></div>
+        <a href="{{ url_for('add_doctor') }}" class="btn btn-primary" style="background:white;color:#1a3a5c;">+ Add Doctor</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Specialization</th><th>Experience</th><th>Contact</th><th>Availability</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for doc in doctors %}
+                <tr>
+                    <td>{{ doc['id'] }}</td>
+                    <td><strong>{{ doc['name'] }}</strong></td>
+                    <td><span class="badge">{{ doc['specialization'] }}</span></td>
+                    <td>{{ doc['experience'] }} yrs</td>
+                    <td>{{ doc['contact'] }}</td>
+                    <td>{{ doc['availability'] }}</td>
+                    <td class="action-btns">
+                        <a href="{{ url_for('edit_doctor', doctor_id=doc['id']) }}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{{ url_for('delete_doctor', doctor_id=doc['id']) }}" class="btn btn-sm btn-danger"
+                           onclick="return confirm('Delete this doctor?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="back-link">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline">&#8592; Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

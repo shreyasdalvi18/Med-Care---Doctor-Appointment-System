@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}All Patients — Admin{% endblock %}
+{% block content %}
+
+<div class="page-header page-header-admin">
+    <div class="page-header-inner">
+        <div><h1>All Patients</h1><p>List of all registered patients</p></div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Age</th><th>Gender</th></tr>
+            </thead>
+            <tbody>
+                {% for p in patients %}
+                <tr>
+                    <td>{{ p['id'] }}</td>
+                    <td><strong>{{ p['name'] }}</strong></td>
+                    <td>{{ p['email'] }}</td>
+                    <td>{{ p['phone'] }}</td>
+                    <td>{{ p['age'] }}</td>
+                    <td>{{ p['gender'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="back-link">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline">&#8592; Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
